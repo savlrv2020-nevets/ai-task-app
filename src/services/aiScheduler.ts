@@ -2,9 +2,12 @@ import OpenAI from 'openai';
 import { Task, CalendarEvent, FocusTask, ScheduleSuggestion } from '../types';
 import { format, addMinutes, isWithinInterval, parseISO } from 'date-fns';
 
-const openai = new OpenAI({
-  apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
-});
+// Initialize OpenAI only if API key is available
+const openai = process.env.OPENAI_API_KEY || process.env.EXPO_PUBLIC_OPENAI_API_KEY
+  ? new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY || process.env.EXPO_PUBLIC_OPENAI_API_KEY,
+    })
+  : null;
 
 // AI Prompt for scheduling
 const SCHEDULING_PROMPT = `You are a smart task scheduling assistant. Given a list of tasks and busy calendar times, suggest the best schedule.
@@ -132,6 +135,15 @@ export const generateFocusQueue = async (
 
 // Parse natural language input
 export const parseTaskInput = async (input: string): Promise<Partial<Task>> => {
+  // If OpenAI is not available, use simple parsing
+  if (!openai) {
+    return {
+      title: input,
+      duration: 30,
+      priority: 'medium',
+    };
+  }
+
   const prompt = `Parse this task input and extract structured data:
   
 Input: "${input}"

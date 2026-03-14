@@ -1490,3 +1490,13 @@ Import traces:
     ./ai-task-app/app/dashboard/page.tsx [Server Component]
 
 https://nextjs.org/docs/messages/module-not-found
+[00:10:58.497] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:11:00.566] Browser ERROR   uncaughtError: Error: The OPENAI_API_KEY environment variable is missing or empty; either provide it, or instantiate the OpenAI client with an apiKey option, like new OpenAI({ apiKey: 'My API Key' }).
+[00:12:25.226] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:12:25.226] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./ai-task-app/src/services/aiScheduler.ts changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:12:25.226] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:12:25.315] Server  LOG     ✓ Compiled in 14ms
+[00:12:25.467] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:29.734] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:29.909] Server  LOG     ✓ Compiled in 3ms
+[00:12:35.386] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
