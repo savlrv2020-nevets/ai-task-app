@@ -1,52 +1,59 @@
-# AI Task App
+# AI Task App - MVP
 
-Your personal AI productivity coach - React + Node.js web app.
+Your personal AI productivity coach that auto-schedules tasks.
 
 ## Features
 
 - **Focus Queue** - AI recommends top 3-5 tasks for today
-- **Smart Scheduling** - Auto-schedules based on priority
-- **Natural Language** - Type "Write report by Friday" and AI parses it
-- **Dark Mode UI** - Beautiful dark theme
+- **Smart Scheduling** - Auto-blocks time on your calendar
+- **Natural Language** - Just type "Write report by Friday" and AI parses it
+- **Time Estimation** - AI learns your patterns over time
+- **Momentum Tracking** - No-shame reset when you fall off
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14 (React), TypeScript, Tailwind CSS
-- **Backend:** Next.js API Routes, Supabase
-- **AI:** OpenAI API (GPT-4)
-- **Database:** Supabase (PostgreSQL)
+- React Native + Expo
+- Supabase (DB + Auth)
+- OpenAI API (GPT-4)
+- TypeScript
 
 ## Getting Started
 
 ### 1. Install Dependencies
 
 ```bash
+cd ai-task-app
 npm install
 ```
 
 ### 2. Set Up Environment
 
-Copy `.env.example` to `.env.local`:
+Copy `.env.example` to `.env` and add your API keys:
 
 ```bash
-cp .env.example .env.local
+cp .env.example .env
 ```
 
-Add your API keys:
-- **Supabase:** Create at supabase.com
-- **OpenAI:** Get at platform.openai.com (optional - works without)
+You'll need:
+- **Supabase**: Create a project at supabase.com
+- **OpenAI**: Get an API key at platform.openai.com
 
 ### 3. Set Up Database
 
-Run this SQL in Supabase SQL Editor:
+Run this SQL in your Supabase SQL Editor:
 
 ```sql
+-- Tasks table
 CREATE TABLE tasks (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   userId UUID REFERENCES auth.users(id),
   title TEXT NOT NULL,
   description TEXT,
   duration INTEGER DEFAULT 30,
+  estimatedDuration INTEGER,
+  actualDuration INTEGER,
+  dueDate TIMESTAMP,
+  doneBy TIMESTAMP,
   priority TEXT DEFAULT 'medium',
   status TEXT DEFAULT 'pending',
   scheduledTime TIMESTAMP,
@@ -55,51 +62,84 @@ CREATE TABLE tasks (
   updatedAt TIMESTAMP DEFAULT NOW()
 );
 
-ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
+-- Settings table
+CREATE TABLE settings (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  userId UUID REFERENCES auth.users(id) UNIQUE,
+  theme TEXT DEFAULT 'dark',
+  dailyFocusLimit INTEGER DEFAULT 240,
+  notifications BOOLEAN DEFAULT true,
+  calendarConnected BOOLEAN DEFAULT false
+);
 
-CREATE POLICY "Users can see own tasks" ON tasks 
-  FOR SELECT USING (auth.uid() = userId);
-CREATE POLICY "Users can create tasks" ON tasks 
-  FOR INSERT WITH CHECK (auth.uid() = userId);
-CREATE POLICY "Users can update own tasks" ON tasks 
-  FOR UPDATE USING (auth.uid() = userId);
-CREATE POLICY "Users can delete own tasks" ON tasks 
-  FOR DELETE USING (auth.uid() = userId);
+-- Enable RLS
+ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
+
+-- Policies
+CREATE POLICY "Users can see own tasks" ON tasks FOR SELECT USING (auth.uid() = userId);
+CREATE POLICY "Users can create tasks" ON tasks FOR INSERT WITH CHECK (auth.uid() = userId);
+CREATE POLICY "Users can update own tasks" ON tasks FOR UPDATE USING (auth.uid() = userId);
+CREATE POLICY "Users can delete own tasks" ON tasks FOR DELETE USING (auth.uid() = userId);
 ```
 
 ### 4. Run the App
 
 ```bash
-npm run dev
-```
+# Start Expo
+npm start
 
-Open http://localhost:3000
+# Or run on specific platform
+npm run android
+npm run ios
+```
 
 ## Project Structure
 
 ```
-src/
+ai-task-app/
 ├── app/
-│   ├── page.tsx          # Login page
-│   ├── dashboard/        # Main app with tabs
-│   └── layout.tsx        # Root layout
-├── components/
-│   ├── FocusQueue.tsx    # AI-suggested tasks
-│   ├── TaskList.tsx     # All tasks
-│   ├── AddTask.tsx      # Add task with AI
-│   └── Settings.tsx     # Settings
-├── services/
-│   ├── supabase.ts      # Database
-│   └── aiScheduler.ts   # AI logic
-└── types/
-    └── index.ts         # TypeScript types
+│   ├── _layout.tsx       # Root layout
+│   ├── login.tsx         # Auth screen
+│   └── (tabs)/
+│       ├── _layout.tsx   # Tab navigation
+│       ├── index.tsx     # Focus Queue
+│       ├── tasks.tsx     # All tasks
+│       ├── add.tsx       # Add task
+│       └── settings.tsx # Settings
+├── src/
+│   ├── types/            # TypeScript types
+│   ├── services/         # API services
+│   ├── hooks/           # Custom hooks
+│   └── utils/           # Utilities
+└── package.json
 ```
 
-## Demo
+## MVP Features (v1.0)
 
-Click "Try Demo" on login page to test without authentication.
+- [x] User signup/login
+- [x] Add tasks (natural language)
+- [x] AI parses task details
+- [x] Focus Queue (top tasks)
+- [x] Mark tasks complete
+- [x] Task list with filters
+- [x] Basic settings
+
+## V2 Features (Planned)
+
+- [ ] Google Calendar sync
+- [ ] Auto-schedule on calendar
+- [ ] Notifications
+- [ ] Time estimation learning
+- [ ] Integrations (Notion, Slack)
+- [ ] Teams/collaboration
 
 ## Cost
 
 - Free tier: $0
-- With AI: ~$20-50/month (OpenAI)
+- MVP: $20-50/month (mostly OpenAI)
+- Scale: $100+/month
+
+## License
+
+MIT

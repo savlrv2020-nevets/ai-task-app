@@ -1,0 +1,164 @@
+[00:00:00.457] Server  LOG     ✓ Ready in 315ms
+[00:00:35.885] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:07:22.031] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:22.265] Server  LOG     ✓ Compiled in 240ms
+[00:07:22.399] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:22.401] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.401] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:22.401] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.401] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:22.404] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:22.417] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:22.481] Browser ERROR   uncaughtError: Error: ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+
+
+[00:07:22.913] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.913] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:22.913] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.913] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:22.913] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.913] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:22.913] Browser ERROR   ./ai-task-app/package.json:2:1
+Error parsing package.json file
+  1 | {
+> 2 | <<<<<<< HEAD
+    | ^
+  3 |   "name": "ai-task-app",
+  4 |   "version": "0.1.0",
+  5 |   "private": true,
+
+package.json is not parseable: invalid JSON: key must be a string at line 2 column 1
+[00:07:22.913] Browser ERROR   ./ai-task-app/tsconfig.json:1:2
+An issue occurred while parsing a tsconfig.json file.
+> 1 | {
+    |  ^
+> 2 | <<<<<<< HEAD
+    | ^^
+  3 |   "compilerOptions": {
+  4 |     "target": "ES2017",
+  5 |     "lib": ["dom", "dom.iterable", "esnext"],
+
+tsconfig is not parseable: invalid JSON: Unexpected token
+[00:07:26.605] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:26.610] Server  ERROR   ⨯ PageNotFoundError: Cannot find module for page: route not found /dashboard/page
+[00:07:26.678] Browser ERROR   uncaughtError: Error: ./ai-task-app/tsconfig.json
+An issue occurred while parsing a tsconfig.json file.
+extends: "expo/tsconfig.base" doesn't resolve correctly
+
+
+[00:07:26.913] Browser ERROR   ./ai-task-app/tsconfig.json
+An issue occurred while parsing a tsconfig.json file.
+extends: "expo/tsconfig.base" doesn't resolve correctly
+[00:07:26.913] Browser ERROR   ./ai-task-app/tsconfig.json
+An issue occurred while parsing a tsconfig.json file.
+extends: "expo/tsconfig.base" doesn't resolve correctly
+[00:07:26.913] Browser ERROR   ./ai-task-app/tsconfig.json
+An issue occurred while parsing a tsconfig.json file.
+extends: "expo/tsconfig.base" doesn't resolve correctly
+[00:07:26.913] Browser ERROR   ./ai-task-app/tsconfig.json
+An issue occurred while parsing a tsconfig.json file.
+extends: "expo/tsconfig.base" doesn't resolve correctly
